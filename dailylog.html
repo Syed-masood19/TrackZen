@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily-Log | TrackZen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>TrackZen</h1>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="dailylog.html" class="active">Daily Log</a></li>
+            <li><a href="progress.html">Progress</a></li>
+            <li><a href="summary.html">Summary</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2>Today's Habit Log</h2>
+        <p id="current-date"></p>
+        <section class="habit-grid">
+            <div class="habit-card"><label><input type="checkbox"> 💧 Drink 3L Water</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 🏋️ 30 mins Workout</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 🧘 10 mins Meditation</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 📖 Read 10 Pages</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 🍫 No Sugar Today</label></div>
+            <div class="habit-card"><label><input type="checkbox"> ⏰ Wake Up Before 6AM</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 🚫🍟 Avoid Junk Food</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 📵 Screen Time < 2 Hours</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 📓 Journal Your Day</label></div>
+            <div class="habit-card"><label><input type="checkbox"> 💡 Learn 1 New Thing</label></div>
+        </section>
+
+        <div class="sreak-progress">
+            <label>Today's Completiton: <span id="completed-count">0</span>/<span id="toatal-habits">0</span></label>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <textarea placeholder="📝 Write any notes, thoughts, or experiences..."></textarea>
+            <button type="button">✅ Save Log</button>
+        </div>
+    </main>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][name="habit"]');
+        const completedCount = document.getElementById('completed-count');
+        const totalHabits = document.getElementById('total-habits');
+        const progressFill = document.getElementById('progress-fill');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percent = (checked / total) * 100;
+
+            completedCount.textContent = checked;
+            totalHabits.textContent = total;
+            progressFill.style.width = '${percent}%';
+        }
+
+        updateProgress();
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    </script>
+</body>
+</html>

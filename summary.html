@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary | TrackZen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>TrackZen</h1>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="dailylog.html">Daily-Log</a></li>
+            <li><a href="progress.html">Progress</a></li>
+            <li><a href="summary.html" class="active">Summary</a></li>
+        </ul>
+    </nav>
+ 
+    <main class="container">
+        <h2>📊 Your Habit Summary</h2>
+
+        <div class="summary-cards">
+            <div class="summary-card bounce-in">
+                <h3>✅ Total Habits Completed</h3>
+                <p>42</p>
+            </div>
+
+            <div class="summary-card bounce-in">
+                <h3>🔥 Best Streak</h3>
+                <p>10 Days</p>
+            </div>
+
+            <div class="summary-card bounce-in">
+                <h3>🏆 Most Consistent Habit</h3>
+                <p>💧 Drink 3L Water</p>
+            </div>
+
+            <div class="summary-card bounce-in">
+                <h3>📉 Days Missed</h3>
+                <p>3</p>
+            </div>
+
+            <div class="summary-card bounce-in">
+                <h3>⚡ Current Streak</h3>
+                <p>4 Days</p>
+            </div>
+        </div>
+
+        <section class="weekly- chart">
+            <h2>📅 Weekly Progress</h2>
+            <div class="chart-bar">
+                <span>Mon</span>
+                <div class="bar"><div class="fill" style="width: 80%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Tue</span>
+                <div class="bar"><div class="fill" style="width: 70%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Wed</span>
+                <div class="bar"><div class="fill" style="width: 90%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Thu</span>
+                <div class="bar"><div class="fill" style="width: 60%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Fri</span>
+                <div class="bar"><div class="fill" style="width: 100%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Sat</span>
+                <div class="bar"><div class="fill" style="width: 50%;"></div></div> 
+            </div>
+
+            <div class="chart-bar">
+                <span>Sun</span>
+                <div class="bar"><div class="fill" style="width: 65%;"></div></div> 
+            </div>
+        </section>
+        <div class="motivation fade-in">
+            <blockquote>"Consistency is more important than perfection. Keep showing up!"</blockquote>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.fill').forEach((bar, i) => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, i * 150); //delay each bar
+        });
+    </script>
+</body>
+</html>
